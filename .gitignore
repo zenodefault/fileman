@@ -1,0 +1,10 @@
+# Build files
+fileman
+*.o
+*.out
+
+# Editor files
+*~
+.*.swp
+.*.swo
+.DS_Store
