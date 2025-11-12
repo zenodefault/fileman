@@ -46,7 +46,7 @@ int offset = 0;
 
 DirCache dir_cache[MAX_CACHE];
 
-// NEW: Operation state
+// Operation state
 typedef enum {
     OP_NONE,
     OP_COPY,
@@ -58,18 +58,18 @@ typedef enum {
 Operation current_op = OP_NONE;
 int source_idx = -1;  // Index of file to operate on
 
-// Helper: Check if file is hidden
+// check if file is hidden
 int is_hidden(const char *name) {
     return name[0] == '.';
 }
 
-// NEW: Check if path is a symlink
+// Check if path is a symlink
 int is_symlink(const char *path) {
     struct stat st;
     return lstat(path, &st) == 0 && S_ISLNK(st.st_mode);
 }
 
-// NEW: Recursive directory copy
+// Recursive directory copy
 int copy_directory(const char *src, const char *dest) {
     struct stat st;
     if (stat(src, &st) != 0) return -1;
@@ -108,7 +108,7 @@ int copy_directory(const char *src, const char *dest) {
     return 0;
 }
 
-// NEW: Copy a single file
+//  Copy a single file
 int copy_file(const char *src, const char *dest) {
     int src_fd = open(src, O_RDONLY);
     if (src_fd < 0) return -1;
@@ -140,7 +140,7 @@ int copy_file(const char *src, const char *dest) {
     return 0;
 }
 
-// NEW: Recursive directory deletion
+// Recursive directory deletion
 int delete_directory(const char *path) {
     DIR *dir = opendir(path);
     if (!dir) return -1;
@@ -170,7 +170,7 @@ int delete_directory(const char *path) {
     return rmdir(path);
 }
 
-// NEW: Calculate directory size with recursion limit and loop detection
+// Calculate directory size with recursion limit and loop detection
 off_t get_dir_size_recursive(const char *path, int depth, char visited_paths[][MAX_PATH], int *visited_count) {
     if (depth > 10) return 0;
 
@@ -225,7 +225,7 @@ off_t get_dir_size_recursive(const char *path, int depth, char visited_paths[][M
     return total;
 }
 
-// NEW: Get directory size with caching
+// Get directory size with caching
 off_t get_dir_size(const char *path) {
     for (int i = 0; i < MAX_CACHE; i++) {
         if (dir_cache[i].valid && strcmp(dir_cache[i].path, path) == 0) {
@@ -263,7 +263,7 @@ off_t get_dir_size(const char *path) {
     return size;
 }
 
-// Helper: Format size in human-readable format
+// Format size in human-readable format
 char* format_size(off_t size, char *buf, size_t buf_size) {
     if (size < 0) {
         snprintf(buf, buf_size, "N/A");
@@ -472,7 +472,7 @@ int main() {
                 }
                 break;
                 
-            // NEW: File Operations
+            //File Operations
             case 'd':  // Delete
                 if (current_op == OP_NONE && selected < file_count && 
                     strcmp(file_list[selected].name, "..") != 0) {
